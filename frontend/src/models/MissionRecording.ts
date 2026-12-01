@@ -18,6 +18,18 @@ export interface MissionRecordingAccess {
     expiresAt: string
 }
 
+export interface RecordingPoseSample {
+    receivedAt: string
+    sourceTimestamp?: string | null
+    pose: Pose & { frame: string }
+    mapName?: string | null
+}
+
+export interface MissionRecordingMetadata {
+    poseSamples: RecordingPoseSample[]
+}
+
 export interface RecordingSeekRequest {
     timestamp: number
 }
+import type { Pose } from './Pose'
